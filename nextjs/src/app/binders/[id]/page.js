@@ -1,5 +1,6 @@
 import { redirect } from 'next/navigation'
 
-export default function BinderPage({ params }) {
+export default async function BinderPage(props) {
+  const params = await props.params;
   redirect(`/library?binder=${params.id}`)
 }

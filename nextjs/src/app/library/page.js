@@ -7,7 +7,8 @@ import { redirect } from 'next/navigation'
 
 export const metadata = { title: "Your Library — DBB" }
 
-export default async function LibraryPage({ searchParams }) {
+export default async function LibraryPage(props) {
+  const searchParams = await props.searchParams;
   const supabase = await createClient()
   const { data: { user } } = await supabase.auth.getUser()
   if (!user) redirect('/login')

@@ -225,7 +225,8 @@ async function staleResponse(context, libraryCardId, multiplier, reasons) {
   }, { status: 409 })
 }
 
-export async function GET(_request, { params }) {
+export async function GET(_request, props) {
+  const params = await props.params
   const { libraryCardId } = await params
   if (!UUID_PATTERN.test(libraryCardId || '')) {
     return NextResponse.json({ error: 'Invalid library card ID' }, { status: 400 })
@@ -244,7 +245,8 @@ export async function GET(_request, { params }) {
   return NextResponse.json({ snapshot })
 }
 
-export async function POST(request, { params }) {
+export async function POST(request, props) {
+  const params = await props.params
   const { libraryCardId } = await params
   if (!UUID_PATTERN.test(libraryCardId || '')) {
     return NextResponse.json({ error: 'Invalid library card ID' }, { status: 400 })

@@ -10,7 +10,8 @@ function makeServiceClient() { return createServiceClient(process.env.NEXT_PUBLI
 function codeOf(error) { return String(error?.message || '').split(/[\s:]/, 1)[0] || 'RPC_ERROR' }
 function statusOf(code) { if (code === 'NOT_OWNER') return 403; if (code === 'AUCTION_NOT_FOUND') return 404; if (code === 'AUCTION_ENDED') return 410; if (code === 'EXTENSION_ALREADY_USED') return 409; if (code === 'INVALID_EXTENSION') return 400; return 409 }
 
-export async function POST(request, { params }) {
+export async function POST(request, props) {
+  const params = await props.params
   const { id } = await params
   if (!UUID.test(id || '')) return NextResponse.json({ error: 'Invalid auction id' }, { status: 400 })
   const authClient = await createAuthClient()

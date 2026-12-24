@@ -40,7 +40,8 @@ async function checkoutResult(sc, buyerId, orderIds, idempotentReplay) {
 function codeOf(error) { return String(error?.message || '').split(/[\s:]/, 1)[0] || 'RPC_ERROR' }
 function statusOf(code) { if (code === 'SELLER_CANNOT_BUY') return 403; if (code === 'NO_BUYOUT_PRICE' || code === 'BUYOUT_UNAVAILABLE') return 422; if (code === 'AUCTION_NOT_FOUND') return 404; if (code === 'AUCTION_ENDED') return 410; if (code === 'RESERVATION_TRANSFER_FAILED') return 500; return 409 }
 
-export async function POST(request, { params }) {
+export async function POST(request, props) {
+  const params = await props.params
   const { id } = await params
   if (!UUID.test(id || '')) return privateJson({ error: 'Invalid auction id' }, { status: 400 })
   const authClient = await createAuthClient()

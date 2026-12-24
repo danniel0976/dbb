@@ -15,7 +15,8 @@ function makeServiceClient() {
 }
 
 // GET /api/claim-sales/[id] — single claim sale detail
-export async function GET(request, { params }) {
+export async function GET(request, props) {
+  const params = await props.params
   const { id } = await params
   const authClient = await createAuthClient()
   const { data: { user } } = await authClient.auth.getUser()

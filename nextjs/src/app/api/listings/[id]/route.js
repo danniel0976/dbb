@@ -12,7 +12,8 @@ const MAX_DURATION_HOURS = 24
 const UNDEF_COLUMN = '42703'
 
 // DELETE /api/listings/[id]  — unlist a card (photo persists, NOT deleted)
-export async function DELETE(request, { params }) {
+export async function DELETE(request, props) {
+  const params = await props.params
   const { id } = await params
   const authClient = await createClient()
   const { data: { user }, error: authError } = await authClient.auth.getUser()
@@ -51,7 +52,8 @@ export async function DELETE(request, { params }) {
 // PATCH /api/listings/[id]
 // Update multiplier: { multiplier }
 // Relist (reset expired listing): { multiplier?, duration_hours } — sets status='active', new expires_at
-export async function PATCH(request, { params }) {
+export async function PATCH(request, props) {
+  const params = await props.params
   const { id } = await params
   const authClient = await createClient()
   const { data: { user }, error: authError } = await authClient.auth.getUser()

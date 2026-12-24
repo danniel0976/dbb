@@ -14,7 +14,8 @@ function makeServiceClient() {
 
 // GET /api/listings/card/[scryfallId]
 // Returns all active (non-expired) listings for a specific scryfall_id (bazaar detail / seller selection)
-export async function GET(request, { params }) {
+export async function GET(request, props) {
+  const params = await props.params
   const { scryfallId } = await params
 
   if (!scryfallId) {
