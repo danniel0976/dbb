@@ -8,7 +8,8 @@ function makeServiceClient() {
   return createServiceClient(process.env.NEXT_PUBLIC_SUPABASE_URL, process.env.SUPABASE_SERVICE_ROLE_KEY)
 }
 
-export async function POST(request, { params }) {
+export async function POST(request, props) {
+  const params = await props.params
   const { id } = await params
   const authClient = await createAuthClient()
   const { data: { user }, error: authError } = await authClient.auth.getUser()

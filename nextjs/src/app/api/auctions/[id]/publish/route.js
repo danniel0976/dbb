@@ -31,7 +31,8 @@ function errorBody(code, error) {
   return body
 }
 
-export async function POST(request, { params }) {
+export async function POST(request, props) {
+  const params = await props.params
   const { id } = await params
   if (!UUID.test(id || '')) return NextResponse.json({ error: 'Invalid auction id' }, { status: 400 })
   const authClient = await createAuthClient()

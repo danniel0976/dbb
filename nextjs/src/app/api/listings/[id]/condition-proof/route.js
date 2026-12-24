@@ -17,7 +17,8 @@ function makeServiceClient() {
 // Returns a signed URL for the seller's real-life card photo (condition proof).
 // Public endpoint — only works for active, non-expired listings.
 // Buyer must explicitly click "View card condition" to fetch this (no auto-loading).
-export async function GET(request, { params }) {
+export async function GET(request, props) {
+  const params = await props.params
   const { id: listingId } = await params
 
   if (!listingId) {

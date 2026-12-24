@@ -17,7 +17,8 @@ function makeServiceClient() {
 // Returns the seller profile (display name, member since) for an active listing.
 // Used by BazaarDetailModal SellerPopup — name/member-since ONLY (no photo).
 // Photo is now served via /api/listings/[id]/condition-proof for explicit viewing.
-export async function GET(request, { params }) {
+export async function GET(request, props) {
+  const params = await props.params
   const { id: listingId } = await params
 
   if (!listingId) {

@@ -12,7 +12,8 @@ function makeServiceClient() {
   )
 }
 
-export async function generateMetadata({ params }) {
+export async function generateMetadata(props) {
+  const params = await props.params
   const { id } = await params
   const sc = makeServiceClient()
   try {
@@ -27,7 +28,8 @@ export async function generateMetadata({ params }) {
   }
 }
 
-export default async function ClaimSalePage({ params }) {
+export default async function ClaimSalePage(props) {
+  const params = await props.params
   const { id } = await params
   const authClient = await createAuthClient()
   const { data: { user } } = await authClient.auth.getUser().catch(() => ({ data: { user: null } }))

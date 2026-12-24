@@ -18,7 +18,8 @@ function makeServiceClient() {
 // Returns a short-TTL signed URL for the owner's card photo.
 // Query param ?size=small for thumbnail variant (640px), default full size.
 // 404 if no photo exists. 403 if caller doesn't own the card.
-export async function GET(request, { params }) {
+export async function GET(request, props) {
+  const params = await props.params
   const { libraryCardId } = await params
   const url = new URL(request.url)
   const wantSmall = url.searchParams.get('size') === 'small'
@@ -61,7 +62,8 @@ export async function GET(request, { params }) {
 // DELETE /api/photos/[libraryCardId]
 // Owner deletes their card photo (storage object + DB row).
 // Internal: also called by listing cleanup (uses service role check via user_id).
-export async function DELETE(request, { params }) {
+export async function DELETE(request, props) {
+  const params = await props.params
   const { libraryCardId } = await params
 
   const authClient = await createAuthClient()

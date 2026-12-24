@@ -16,7 +16,8 @@ function makeServiceClient() {
 }
 
 // PATCH /api/claim-sales/[id]/edit — update claim sale description (owner only)
-export async function PATCH(request, { params }) {
+export async function PATCH(request, props) {
+  const params = await props.params
   const { id } = await params
   const authClient = await createAuthClient()
   const { data: { user }, error: authError } = await authClient.auth.getUser()

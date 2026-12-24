@@ -8,7 +8,8 @@ export const runtime = 'nodejs'
 const UNDEF_TABLE = '42P01'
 
 // POST /api/claim-sales/[id]/cancel — cancel claim sale (owner only)
-export async function POST(request, { params }) {
+export async function POST(request, props) {
+  const params = await props.params
   const { id } = await params
   const authClient = await createAuthClient()
   const { data: { user }, error: authError } = await authClient.auth.getUser()

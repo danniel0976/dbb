@@ -77,7 +77,8 @@ function validateHeader(body) {
   return { fields }
 }
 
-export async function GET(request, { params }) {
+export async function GET(request, props) {
+  const params = await props.params
   const { id } = await params
   if (!UUID.test(id || '')) return NextResponse.json({ error: 'Invalid auction id' }, { status: 400 })
   const viewer = await authenticate()
@@ -159,7 +160,8 @@ export async function GET(request, { params }) {
   }
 }
 
-export async function PATCH(request, { params }) {
+export async function PATCH(request, props) {
+  const params = await props.params
   const { id } = await params
   if (!UUID.test(id || '')) return NextResponse.json({ error: 'Invalid auction id' }, { status: 400 })
   const user = await authenticate()
@@ -192,7 +194,8 @@ export async function PATCH(request, { params }) {
   return NextResponse.json({})
 }
 
-export async function DELETE(request, { params }) {
+export async function DELETE(request, props) {
+  const params = await props.params
   const { id } = await params
   if (!UUID.test(id || '')) return NextResponse.json({ error: 'Invalid auction id' }, { status: 400 })
   const user = await authenticate()

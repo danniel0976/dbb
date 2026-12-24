@@ -31,7 +31,8 @@ async function authenticatedUser() {
   return error ? null : user
 }
 
-export async function PATCH(request, { params }) {
+export async function PATCH(request, props) {
+  const params = await props.params
   const { id } = await params
   const user = await authenticatedUser()
   if (!user) return NextResponse.json({ error: 'AUTH_REQUIRED', code: 'AUTH_REQUIRED' }, { status: 401 })
@@ -52,7 +53,8 @@ export async function PATCH(request, { params }) {
   return NextResponse.json(data || {})
 }
 
-export async function DELETE(request, { params }) {
+export async function DELETE(request, props) {
+  const params = await props.params
   const { id } = await params
   const user = await authenticatedUser()
   if (!user) return NextResponse.json({ error: 'AUTH_REQUIRED', code: 'AUTH_REQUIRED' }, { status: 401 })
